@@ -1,0 +1,44 @@
+CREATE TABLE IF NOT EXISTS `t_sku` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `goods_name` VARCHAR(200) NOT NULL COMMENT '商品名称',
+    `size` VARCHAR(50) DEFAULT NULL COMMENT '尺码',
+    `current_stock` INT DEFAULT 0 COMMENT '当前库存',
+    `sales_30_days` INT DEFAULT 0 COMMENT '30天销量',
+    `return_rate` DECIMAL(5,2) DEFAULT 0.00 COMMENT '退货率',
+    `recommend_stock` INT DEFAULT 0 COMMENT '推荐备货量',
+    `urgent` VARCHAR(20) DEFAULT '正常' COMMENT '紧急程度',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品SKU表';
+
+CREATE TABLE IF NOT EXISTS `t_order` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `order_no` VARCHAR(100) NOT NULL COMMENT '订单号',
+    `goods_name` VARCHAR(200) NOT NULL COMMENT '商品名称',
+    `customer_name` VARCHAR(100) DEFAULT NULL COMMENT '买家姓名',
+    `order_amount` DECIMAL(10,2) DEFAULT 0.00 COMMENT '订单金额',
+    `refund_amount` DECIMAL(10,2) DEFAULT 0.00 COMMENT '退款金额',
+    `refund_rate` DECIMAL(5,2) DEFAULT 0.00 COMMENT '退款率',
+    `refund_reason` VARCHAR(200) DEFAULT NULL COMMENT '退款原因',
+    `order_time` DATETIME DEFAULT NULL COMMENT '下单时间',
+    `status` VARCHAR(50) DEFAULT NULL COMMENT '状态',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_order_no` (`order_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';
+
+CREATE TABLE IF NOT EXISTS `t_ad` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `goods_name` VARCHAR(200) NOT NULL COMMENT '商品名称',
+    `plan_cost` DECIMAL(10,2) DEFAULT 0.00 COMMENT '计划花费',
+    `deal_amount` DECIMAL(10,2) DEFAULT 0.00 COMMENT '成交金额',
+    `refund_amount` DECIMAL(10,2) DEFAULT 0.00 COMMENT '退款额',
+    `real_roi` DECIMAL(5,2) DEFAULT 0.00 COMMENT '真实ROI',
+    `customer_cost` DECIMAL(10,2) DEFAULT 0.00 COMMENT '获客成本',
+    `orders` INT DEFAULT 0 COMMENT '订单数',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='广告数据表';
